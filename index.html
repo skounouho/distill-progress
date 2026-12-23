@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Distill Hillclimb Progress</title>
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --grid: #eef0f3;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --radius-card: 10px;
+      --radius-pill: 6px;
+      --c-coverage: #0f766e;
+      --c-coverage-fill: rgba(15, 118, 110, 0.10);
+      --c-spend: #2563eb;
+      --c-spend-fill: rgba(37, 99, 235, 0.09);
+      --c-exchange: #7c3aed;
+      --c-exchange-fill: rgba(124, 58, 237, 0.09);
+      --c-workers: #334155;
+      --c-workers-bar: rgba(51, 65, 85, 0.78);
+      --c-workers-hover: #0f172a;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 24px;
+    }
+
+    .title-group h1 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .title-group p {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .status-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--c-coverage);
+      flex-shrink: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px 20px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      min-height: 48px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .kpi {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .kpi-unit {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-left: 3px;
+    }
+
+    .kpi-note {
+      margin-top: 3px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 220px;
+    }
+
+    .chart-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .axis-label {
+      font-size: 11px;
+      font-weight: 500;
+      fill: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ref-label {
+      font-size: 11px;
+      font-weight: 500;
+      fill: var(--text-muted);
+    }
+
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: #111827;
+      color: #f9fafb;
+      border-radius: var(--radius-pill);
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(17, 24, 39, 0.22);
+      display: none;
+      z-index: 20;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tooltip-time {
+      color: #d1d5db;
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    .tooltip-sub {
+      color: #d1d5db;
+      font-size: 11px;
+      font-weight: 400;
+      margin-top: 1px;
+    }
+
+    footer {
+      margin-top: 24px;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .error-banner {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: var(--radius-card);
+      padding: 12px 16px;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 780px) {
+      .page {
+        padding: 20px 14px 36px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .card {
+        padding: 16px 16px 14px;
+      }
+
+      .card-header {
+        flex-direction: column;
+        gap: 8px;
+        min-height: 0;
+      }
+
+      .kpi {
+        text-align: left;
+      }
+
+      .kpi-value {
+        font-size: 24px;
+      }
+
+      .chart-wrap {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="title-group">
+        <h1>Distill Hillclimb Progress</h1>
+        <p>Hourly snapshot of verified event-type coverage, inference cost, and swarm activity.</p>
+      </div>
+      <div class="status-meta" id="updated-badge">
+        <span class="status-dot"></span>
+        <span id="updated-text">Loading…</span>
+      </div>
+    </header>
+
+    <div class="error-banner" id="error-banner"></div>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Event-Type Coverage</h2>
+            <p class="card-subtitle">Sum of verified coverage shares across event types</p>
+          </div>
+          <div class="kpi">
+            <div class="kpi-value" id="kpi-coverage">—</div>
+            <div class="kpi-note" id="kpi-coverage-note">—</div>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chart-coverage"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Token Spend per Event Type</h2>
+            <p class="card-subtitle">Mean model tokens / game across covered types</p>
+          </div>
+          <div class="kpi">
+            <div class="kpi-value" id="kpi-spend">—</div>
+            <div class="kpi-note" id="kpi-spend-note">—</div>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chart-spend"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Inter-Worker Token Exchange</h2>
+            <p class="card-subtitle">Avg message tokens per active worker each hour</p>
+          </div>
+          <div class="kpi">
+            <div class="kpi-value" id="kpi-exchange">—</div>
+            <div class="kpi-note" id="kpi-exchange-note">—</div>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chart-exchange"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Workers per Hour</h2>
+            <p class="card-subtitle">Distinct workers active each hour</p>
+          </div>
+          <div class="kpi">
+            <div class="kpi-value" id="kpi-workers">—</div>
+            <div class="kpi-note" id="kpi-workers-note">—</div>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chart-workers"></div>
+      </article>
+    </section>
+
+    <footer>
+      <span id="footer-def">Each event type contributes its verified coverage share (0 to 1) toward the total number of event types. All times in UTC.</span>
+      <span id="footer-range"></span>
+    </footer>
+  </main>
+
+  <script>
+    const fmtCompact = (v) => {
+      if (v == null || Number.isNaN(v)) return "—";
+      if (v === 0) return "0";
+      if (Math.abs(v) >= 1_000_000) return `${(v / 1_000_000).toFixed(1)}M`;
+      if (Math.abs(v) >= 10_000) return `${(v / 1_000).toFixed(1)}k`;
+      if (Math.abs(v) >= 1_000) return `${(v / 1_000).toFixed(2)}k`;
+      return Math.round(v).toLocaleString();
+    };
+
+    const fmtAxisTokens = (v) => {
+      if (v === 0) return "0";
+      if (v >= 1_000_000) {
+        const m = v / 1_000_000;
+        return Number.isInteger(m) ? `${m}M` : `${m.toFixed(1)}M`;
+      }
+      if (v >= 1_000) {
+        const k = v / 1_000;
+        return Number.isInteger(k) ? `${k}k` : `${k.toFixed(1)}k`;
+      }
+      return `${Math.round(v)}`;
+    };
+
+    const fmtHourShort = (iso) => {
+      const d = new Date(iso);
+      const mon = d.toLocaleString("en-US", { month: "short", timeZone: "UTC" });
+      const day = d.getUTCDate();
+      const hh = String(d.getUTCHours()).padStart(2, "0");
+      return `${mon} ${day} ${hh}:00`;
+    };
+
+    const fmtHourAxis = (iso, showDate) => {
+      const d = new Date(iso);
+      const hh = String(d.getUTCHours()).padStart(2, "0");
+      if (showDate) {
+        const mon = d.toLocaleString("en-US", { month: "short", timeZone: "UTC" });
+        return `${mon} ${d.getUTCDate()} ${hh}h`;
+      }
+      return `${hh}:00`;
+    };
+
+    const fmtRelativeTime = (iso) => {
+      const diffMin = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+      if (diffMin < 1) return "Updated just now";
+      if (diffMin < 60) return `Updated ${diffMin}m ago`;
+      const hrs = Math.floor(diffMin / 60);
+      const rem = diffMin % 60;
+      return `Updated ${hrs}h ${rem}m ago`;
+    };
+
+    function niceScale(rawMax, stepCandidates) {
+      if (rawMax <= 0) return { max: 1, ticks: [0, 1] };
+      for (const s of stepCandidates) {
+        const steps = Math.ceil(rawMax / s);
+        if (steps >= 3 && steps <= 5) {
+          const max = steps * s;
+          const ticks = [];
+          for (let i = 0; i <= steps; i++) ticks.push(i * s);
+          return { max, ticks };
+        }
+      }
+      const mag = Math.pow(10, Math.floor(Math.log10(rawMax)));
+      const s = mag / 2;
+      const steps = Math.ceil(rawMax / s);
+      const max = steps * s;
+      const ticks = [];
+      for (let i = 0; i <= steps; i++) ticks.push(i * s);
+      return { max, ticks };
+    }
+
+    function renderChart(containerId, series, opts) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      const width = Math.max(300, container.clientWidth || 480);
+      const height = container.clientHeight || 220;
+      const pad = { top: 14, right: 14, bottom: 26, left: 44 };
+      const plotW = width - pad.left - pad.right;
+      const plotH = height - pad.top - pad.bottom;
+
+      const values = series.map((p) => opts.getValue(p));
+      const validValues = values.filter((v) => v != null);
+      let maxVal, ticks;
+      if (opts.fixedMax != null) {
+        maxVal = opts.fixedMax;
+        ticks = opts.yTicks;
+      } else {
+        const sc = niceScale(Math.max(...validValues, 1) * 1.06, opts.stepCandidates || [5, 10, 20, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 20000, 25000, 50000]);
+        maxVal = sc.max;
+        ticks = sc.ticks;
+      }
+
+      const n = series.length;
+      const xFor = (i) => pad.left + (n <= 1 ? plotW / 2 : (i / (n - 1)) * plotW);
+      const yFor = (v) => pad.top + plotH - (Math.max(0, v) / maxVal) * plotH;
+
+      const ns = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs = {}, text = null) => {
+        const node = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+        if (text != null) node.textContent = text;
+        return node;
+      };
+
+      const svg = el("svg", { viewBox: `0 0 ${width} ${height}` });
+
+      // Horizontal gridlines & y-axis labels
+      for (const tick of ticks) {
+        const y = yFor(tick);
+        svg.appendChild(el("line", {
+          x1: pad.left,
+          x2: width - pad.right,
+          y1: y,
+          y2: y,
+          stroke: tick === 0 ? "#d1d5db" : "var(--grid)",
+          "stroke-width": 1,
+        }));
+        svg.appendChild(el("text", {
+          x: pad.left - 8,
+          y: y + 4,
+          "text-anchor": "end",
+          class: "axis-label",
+        }, opts.formatY(tick)));
+      }
+
+      // Optional horizontal reference line
+      if (opts.refLine) {
+        const ry = yFor(opts.refLine.value);
+        svg.appendChild(el("line", {
+          x1: pad.left,
+          x2: width - pad.right,
+          y1: ry,
+          y2: ry,
+          stroke: "#9ca3af",
+          "stroke-width": 1,
+          "stroke-dasharray": "4 4",
+        }));
+        svg.appendChild(el("text", {
+          x: width - pad.right,
+          y: ry - 5,
+          "text-anchor": "end",
+          class: "ref-label",
+        }, opts.refLine.label));
+      }
+
+      // X-axis labels (5 evenly spaced)
+      const labelCount = width < 380 ? 4 : 5;
+      const seenDates = new Set();
+      for (let k = 0; k < labelCount; k++) {
+        const idx = Math.round((k / (labelCount - 1)) * (n - 1));
+        const iso = series[idx].hour;
+        const dayKey = iso.slice(0, 10);
+        const showDate = k === 0 || !seenDates.has(dayKey);
+        seenDates.add(dayKey);
+        const anchor = k === 0 ? "start" : k === labelCount - 1 ? "end" : "middle";
+        svg.appendChild(el("text", {
+          x: xFor(idx),
+          y: height - 6,
+          "text-anchor": anchor,
+          class: "axis-label",
+        }, fmtHourAxis(iso, showDate)));
+      }
+
+      const barRects = [];
+      if (opts.type === "bar") {
+        const barW = Math.max(3, Math.min(14, (plotW / Math.max(1, n)) * 0.68));
+        series.forEach((p, i) => {
+          const v = values[i];
+          if (v == null) return;
+          const x = xFor(i) - barW / 2;
+          const y = yFor(v);
+          const h = Math.max(1, pad.top + plotH - y);
+          const rect = el("rect", {
+            x,
+            y,
+            width: barW,
+            height: h,
+            rx: 2,
+            fill: opts.barColor || "var(--c-workers-bar)",
+          });
+          svg.appendChild(rect);
+          barRects.push({ i, rect });
+        });
+      } else {
+        // Build continuous segments skipping null values
+        const segments = [];
+        let seg = [];
+        series.forEach((p, i) => {
+          if (values[i] != null) {
+            seg.push({ i, x: xFor(i), y: yFor(values[i]), v: values[i] });
+          } else if (seg.length) {
+            segments.push(seg);
+            seg = [];
+          }
+        });
+        if (seg.length) segments.push(seg);
+
+        const baseY = pad.top + plotH;
+        for (const s of segments) {
+          if (s.length >= 2) {
+            const lineD = s.map((pt, idx) => `${idx === 0 ? "M" : "L"} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`).join(" ");
+            const areaD = `${lineD} L ${s[s.length - 1].x.toFixed(1)} ${baseY.toFixed(1)} L ${s[0].x.toFixed(1)} ${baseY.toFixed(1)} Z`;
+            svg.appendChild(el("path", { d: areaD, fill: opts.fillColor }));
+            svg.appendChild(el("path", {
+              d: lineD,
+              fill: "none",
+              stroke: opts.strokeColor,
+              "stroke-width": 2.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+            }));
+          } else if (s.length === 1) {
+            svg.appendChild(el("circle", {
+              cx: s[0].x,
+              cy: s[0].y,
+              r: 3.5,
+              fill: opts.strokeColor,
+            }));
+          }
+        }
+        // Highlight final valid point
+        const lastSeg = segments[segments.length - 1];
+        if (lastSeg && lastSeg.length) {
+          const lastPt = lastSeg[lastSeg.length - 1];
+          svg.appendChild(el("circle", {
+            cx: lastPt.x,
+            cy: lastPt.y,
+            r: 3.5,
+            fill: "#ffffff",
+            stroke: opts.strokeColor,
+            "stroke-width": 2.25,
+          }));
+        }
+      }
+
+      // Hover crosshair + dot
+      const guide = el("line", {
+        x1: 0, x2: 0, y1: pad.top, y2: pad.top + plotH,
+        stroke: "#9ca3af",
+        "stroke-width": 1,
+        "stroke-dasharray": "3 3",
+        opacity: 0,
+      });
+      const hoverDot = el("circle", {
+        cx: 0, cy: 0, r: 4.5,
+        fill: opts.strokeColor || "var(--c-workers-hover)",
+        stroke: "#ffffff",
+        "stroke-width": 2,
+        opacity: 0,
+      });
+      svg.appendChild(guide);
+      if (opts.type !== "bar") svg.appendChild(hoverDot);
+
+      const overlay = el("rect", {
+        x: pad.left,
+        y: pad.top,
+        width: plotW,
+        height: plotH,
+        fill: "transparent",
+        style: "cursor: crosshair;",
+      });
+      svg.appendChild(overlay);
+      container.appendChild(svg);
+
+      const tooltip = document.createElement("div");
+      tooltip.className = "tooltip";
+      container.appendChild(tooltip);
+
+      const resetBars = () => {
+        for (const b of barRects) b.rect.setAttribute("fill", opts.barColor || "var(--c-workers-bar)");
+      };
+
+      const showAtClientX = (clientX) => {
+        const rect = svg.getBoundingClientRect();
+        const relX = ((clientX - rect.left) / rect.width) * width;
+        const t = Math.max(0, Math.min(1, (relX - pad.left) / Math.max(1, plotW)));
+        let idx = Math.round(t * (n - 1));
+        // If current index is null, snap to nearest non-null within 2 steps
+        if (values[idx] == null) {
+          let best = -1;
+          for (let d = 1; d <= 2; d++) {
+            if (idx - d >= 0 && values[idx - d] != null) { best = idx - d; break; }
+            if (idx + d < n && values[idx + d] != null) { best = idx + d; break; }
+          }
+          if (best === -1) {
+            guide.setAttribute("opacity", "0");
+            hoverDot.setAttribute("opacity", "0");
+            tooltip.style.display = "none";
+            return;
+          }
+          idx = best;
+        }
+
+        const p = series[idx];
+        const v = values[idx];
+        const cx = xFor(idx);
+        const cy = yFor(v);
+
+        guide.setAttribute("x1", cx);
+        guide.setAttribute("x2", cx);
+        guide.setAttribute("opacity", "1");
+
+        if (opts.type === "bar") {
+          resetBars();
+          const match = barRects.find((b) => b.i === idx);
+          if (match) match.rect.setAttribute("fill", "var(--c-workers-hover)");
+        } else {
+          hoverDot.setAttribute("cx", cx);
+          hoverDot.setAttribute("cy", cy);
+          hoverDot.setAttribute("opacity", "1");
+        }
+
+        const tip = opts.formatTooltip(p, v);
+        tooltip.innerHTML = `<div class="tooltip-time">${fmtHourShort(p.hour)} UTC</div><div>${tip.primary}</div>${tip.secondary ? `<div class="tooltip-sub">${tip.secondary}</div>` : ""}`;
+        tooltip.style.display = "block";
+
+        const tipW = tooltip.offsetWidth;
+        const tipH = tooltip.offsetHeight;
+        const pxX = (cx / width) * rect.width;
+        const pxY = (cy / height) * rect.height;
+        const left = pxX + 14 + tipW > rect.width ? Math.max(4, pxX - tipW - 14) : pxX + 14;
+        const top = Math.max(4, Math.min(rect.height - tipH - 6, pxY - tipH - 10));
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+      };
+
+      const hide = () => {
+        guide.setAttribute("opacity", "0");
+        hoverDot.setAttribute("opacity", "0");
+        tooltip.style.display = "none";
+        resetBars();
+      };
+
+      overlay.addEventListener("mousemove", (e) => showAtClientX(e.clientX));
+      overlay.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) showAtClientX(e.touches[0].clientX);
+      }, { passive: true });
+      overlay.addEventListener("mouseleave", hide);
+      overlay.addEventListener("touchend", hide);
+    }
+
+    let cachedData = null;
+
+    function renderAll(data) {
+      cachedData = data;
+      const { summary, series, total_event_types: totalET, open_event_types: openET } = data;
+
+      document.getElementById("updated-text").textContent = fmtRelativeTime(data.updated_at);
+      document.getElementById("updated-badge").title = `Last snapshot: ${data.updated_at}`;
+
+      // KPIs
+      document.getElementById("kpi-coverage").innerHTML = `${summary.coverage_score.toFixed(1)}<span class="kpi-unit">/ ${totalET}</span>`;
+      document.getElementById("kpi-coverage-note").textContent = `${summary.covered_event_types} types covered · ${openET} open`;
+
+      document.getElementById("kpi-spend").innerHTML = `${fmtCompact(summary.avg_tokens_per_event_type)}<span class="kpi-unit">tok</span>`;
+      const peakNote = summary.peak_avg_tokens_per_event_type
+        ? `down from ${fmtCompact(summary.peak_avg_tokens_per_event_type)} peak · ${summary.zero_token_event_types} at 0`
+        : `${summary.zero_token_event_types} at 0 tokens`;
+      document.getElementById("kpi-spend-note").textContent = peakNote;
+
+      document.getElementById("kpi-exchange").innerHTML = `${fmtCompact(summary.latest_avg_tokens_per_worker_hour)}<span class="kpi-unit">tok/w/h</span>`;
+      document.getElementById("kpi-exchange-note").textContent = `avg ${Math.round(summary.overall_avg_tokens_per_message)} tok / msg · ${summary.total_messages.toLocaleString()} msgs`;
+
+      document.getElementById("kpi-workers").innerHTML = `${summary.current_active_workers}<span class="kpi-unit">now</span>`;
+      document.getElementById("kpi-workers-note").textContent = `${summary.latest_hour_workers} active last hour`;
+
+      if (series.length) {
+        document.getElementById("footer-range").textContent = `${fmtHourShort(series[0].hour)} – ${fmtHourShort(series[series.length - 1].hour)} UTC`;
+      }
+
+      // 1. Event-type coverage
+      renderChart("chart-coverage", series, {
+        getValue: (p) => p.coverage_score,
+        fixedMax: totalET,
+        yTicks: [0, 15, 30, 45, totalET],
+        refLine: openET < totalET ? { value: openET, label: `${openET} open` } : null,
+        strokeColor: "var(--c-coverage)",
+        fillColor: "var(--c-coverage-fill)",
+        formatY: (v) => `${v}`,
+        formatTooltip: (p, v) => ({
+          primary: `${v.toFixed(2)} / ${totalET} event types`,
+          secondary: `${p.covered_event_types} types with accepted methods`,
+        }),
+      });
+
+      // 2. Avg token spend per event type
+      renderChart("chart-spend", series, {
+        getValue: (p) => p.avg_tokens_per_event_type,
+        strokeColor: "var(--c-spend)",
+        fillColor: "var(--c-spend-fill)",
+        stepCandidates: [5000, 10000, 20000, 25000, 50000, 100000],
+        formatY: fmtAxisTokens,
+        formatTooltip: (p, v) => ({
+          primary: `${Math.round(v).toLocaleString()} tokens / game`,
+          secondary: `${p.zero_token_event_types} of ${p.covered_event_types} covered types at 0 tokens`,
+        }),
+      });
+
+      // 3. Tokens exchanged between workers
+      renderChart("chart-exchange", series, {
+        getValue: (p) => p.avg_tokens_per_worker_hour,
+        strokeColor: "var(--c-exchange)",
+        fillColor: "var(--c-exchange-fill)",
+        stepCandidates: [250, 500, 1000, 2000],
+        formatY: fmtAxisTokens,
+        formatTooltip: (p, v) => ({
+          primary: `${Math.round(v).toLocaleString()} tokens / worker / hr`,
+          secondary: p.messages != null
+            ? `${p.messages} messages${p.avg_tokens_per_message != null ? ` · avg ${Math.round(p.avg_tokens_per_message)} tok / msg` : ""}`
+            : "",
+        }),
+      });
+
+      // 4. Active workers per hour
+      renderChart("chart-workers", series, {
+        type: "bar",
+        getValue: (p) => p.active_workers,
+        stepCandidates: [5, 10, 20],
+        formatY: (v) => `${Math.round(v)}`,
+        formatTooltip: (p, v) => ({
+          primary: `${v} active workers`,
+          secondary: `avg ${p.avg_concurrent_workers.toFixed(1)} concurrent`,
+        }),
+      });
+    }
+
+    async function loadData() {
+      const errEl = document.getElementById("error-banner");
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        errEl.style.display = "none";
+        renderAll(data);
+      } catch (err) {
+        errEl.textContent = `Could not load progress data (${err.message}).`;
+        errEl.style.display = "block";
+      }
+    }
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (cachedData) renderAll(cachedData);
+      }, 120);
+    });
+
+    loadData();
+    setInterval(loadData, 5 * 60 * 1000);
+  </script>
+</body>
+</html>
