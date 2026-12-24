@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-24T00:32:05Z",
+  "updated_at": "2026-12-24T00:48:05Z",
   "total_event_types": 57,
   "open_event_types": 49,
   "summary": {
     "coverage_score": 16.962,
     "covered_event_types": 28,
-    "zero_token_event_types": 12,
-    "avg_tokens_per_event_type": 25784.3,
+    "zero_token_event_types": 11,
+    "avg_tokens_per_event_type": 25891.5,
     "peak_avg_tokens_per_event_type": 72000.0,
-    "current_active_workers": 20,
+    "current_active_workers": 19,
     "latest_hour_workers": 23,
-    "total_messages": 5932,
-    "overall_avg_tokens_per_message": 116.9,
-    "latest_avg_tokens_per_worker_hour": 1521.7
+    "total_messages": 5983,
+    "overall_avg_tokens_per_message": 116.7,
+    "latest_avg_tokens_per_worker_hour": 1265.9
   },
   "series": [
     {
@@ -692,14 +692,14 @@
       "is_partial_hour": true,
       "coverage_score": 16.962,
       "covered_event_types": 28,
-      "zero_token_event_types": 12,
-      "avg_tokens_per_event_type": 25784.3,
-      "messages": 119,
-      "total_message_tokens": 18720,
-      "avg_tokens_per_message": 157.3,
-      "avg_tokens_per_worker_hour": 1521.7,
+      "zero_token_event_types": 11,
+      "avg_tokens_per_event_type": 25891.5,
+      "messages": 170,
+      "total_message_tokens": 23338,
+      "avg_tokens_per_message": 137.3,
+      "avg_tokens_per_worker_hour": 1265.9,
       "active_workers": 23,
-      "avg_concurrent_workers": 19.85
+      "avg_concurrent_workers": 19.76
     }
   ]
 }
