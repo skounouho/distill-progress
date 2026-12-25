@@ -1,20 +1,24 @@
 {
-  "updated_at": "2026-12-25T17:15:00Z",
+  "updated_at": "2026-12-25T17:23:09Z",
   "total_event_types": 57,
   "open_event_types": 51,
   "summary": {
     "coverage_score": 20.831,
     "covered_event_types": 31,
-    "goal5_score": 46.493,
-    "goal5_estimated": 1.523,
+    "share_nfl_1s": 62.2,
+    "share_nfl_5s": 89.4,
+    "share_nba_1s": 60.0,
+    "share_nba_5s": 97.0,
+    "goal5_score": 46.485,
+    "goal5_estimated": 1.527,
     "zero_token_event_types": 11,
     "avg_tokens_per_event_type": 37656.8,
     "peak_avg_tokens_per_event_type": 90000.0,
-    "current_active_workers": 8,
+    "current_active_workers": 6,
     "latest_hour_workers": 8,
-    "total_messages": 8752,
+    "total_messages": 8763,
     "overall_avg_tokens_per_message": 119.6,
-    "latest_avg_tokens_per_worker_hour": 1254.6
+    "latest_avg_tokens_per_worker_hour": 1398.2
   },
   "series": [
     {
@@ -31,7 +35,11 @@
       "active_workers": 4,
       "avg_concurrent_workers": 1.28,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T01:00:00Z",
@@ -47,7 +55,11 @@
       "active_workers": 19,
       "avg_concurrent_workers": 12.04,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T02:00:00Z",
@@ -63,7 +75,11 @@
       "active_workers": 22,
       "avg_concurrent_workers": 18.06,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T03:00:00Z",
@@ -79,7 +95,11 @@
       "active_workers": 26,
       "avg_concurrent_workers": 21.16,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T04:00:00Z",
@@ -95,7 +115,11 @@
       "active_workers": 25,
       "avg_concurrent_workers": 21.89,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T05:00:00Z",
@@ -111,7 +135,11 @@
       "active_workers": 25,
       "avg_concurrent_workers": 22.3,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T06:00:00Z",
@@ -127,7 +155,11 @@
       "active_workers": 21,
       "avg_concurrent_workers": 20.21,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T07:00:00Z",
@@ -143,7 +175,11 @@
       "active_workers": 21,
       "avg_concurrent_workers": 20.61,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T08:00:00Z",
@@ -159,7 +195,11 @@
       "active_workers": 21,
       "avg_concurrent_workers": 20.84,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T09:00:00Z",
@@ -175,7 +215,11 @@
       "active_workers": 21,
       "avg_concurrent_workers": 20.98,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T10:00:00Z",
@@ -191,7 +235,11 @@
       "active_workers": 21,
       "avg_concurrent_workers": 20.85,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T11:00:00Z",
@@ -207,7 +255,11 @@
       "active_workers": 20,
       "avg_concurrent_workers": 19.96,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T12:00:00Z",
@@ -223,7 +275,11 @@
       "active_workers": 21,
       "avg_concurrent_workers": 20.86,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T13:00:00Z",
@@ -239,7 +295,11 @@
       "active_workers": 21,
       "avg_concurrent_workers": 21.0,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T14:00:00Z",
@@ -255,7 +315,11 @@
       "active_workers": 21,
       "avg_concurrent_workers": 20.67,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T15:00:00Z",
@@ -271,7 +335,11 @@
       "active_workers": 21,
       "avg_concurrent_workers": 19.16,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T16:00:00Z",
@@ -287,7 +355,11 @@
       "active_workers": 20,
       "avg_concurrent_workers": 18.91,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T17:00:00Z",
@@ -303,7 +375,11 @@
       "active_workers": 19,
       "avg_concurrent_workers": 17.95,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T18:00:00Z",
@@ -319,7 +395,11 @@
       "active_workers": 19,
       "avg_concurrent_workers": 16.57,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T19:00:00Z",
@@ -335,7 +415,11 @@
       "active_workers": 19,
       "avg_concurrent_workers": 15.44,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T20:00:00Z",
@@ -351,7 +435,11 @@
       "active_workers": 16,
       "avg_concurrent_workers": 16.0,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T21:00:00Z",
@@ -367,7 +455,11 @@
       "active_workers": 16,
       "avg_concurrent_workers": 16.0,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T22:00:00Z",
@@ -383,7 +475,11 @@
       "active_workers": 18,
       "avg_concurrent_workers": 16.02,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-22T23:00:00Z",
@@ -399,7 +495,11 @@
       "active_workers": 19,
       "avg_concurrent_workers": 15.38,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T00:00:00Z",
@@ -415,7 +515,11 @@
       "active_workers": 19,
       "avg_concurrent_workers": 16.13,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T01:00:00Z",
@@ -431,7 +535,11 @@
       "active_workers": 19,
       "avg_concurrent_workers": 15.99,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T02:00:00Z",
@@ -447,7 +555,11 @@
       "active_workers": 18,
       "avg_concurrent_workers": 15.18,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T03:00:00Z",
@@ -463,7 +575,11 @@
       "active_workers": 19,
       "avg_concurrent_workers": 16.82,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T04:00:00Z",
@@ -479,7 +595,11 @@
       "active_workers": 18,
       "avg_concurrent_workers": 17.8,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T05:00:00Z",
@@ -495,7 +615,11 @@
       "active_workers": 18,
       "avg_concurrent_workers": 16.57,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T06:00:00Z",
@@ -511,7 +635,11 @@
       "active_workers": 19,
       "avg_concurrent_workers": 17.86,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T07:00:00Z",
@@ -527,7 +655,11 @@
       "active_workers": 19,
       "avg_concurrent_workers": 18.65,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T08:00:00Z",
@@ -543,7 +675,11 @@
       "active_workers": 19,
       "avg_concurrent_workers": 18.7,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T09:00:00Z",
@@ -559,7 +695,11 @@
       "active_workers": 19,
       "avg_concurrent_workers": 18.85,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T10:00:00Z",
@@ -575,7 +715,11 @@
       "active_workers": 19,
       "avg_concurrent_workers": 18.78,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T11:00:00Z",
@@ -591,7 +735,11 @@
       "active_workers": 19,
       "avg_concurrent_workers": 17.89,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T12:00:00Z",
@@ -607,7 +755,11 @@
       "active_workers": 19,
       "avg_concurrent_workers": 18.02,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T13:00:00Z",
@@ -623,7 +775,11 @@
       "active_workers": 21,
       "avg_concurrent_workers": 17.78,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T14:00:00Z",
@@ -639,7 +795,11 @@
       "active_workers": 21,
       "avg_concurrent_workers": 19.29,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T15:00:00Z",
@@ -655,7 +815,11 @@
       "active_workers": 21,
       "avg_concurrent_workers": 18.71,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T16:00:00Z",
@@ -671,7 +835,11 @@
       "active_workers": 21,
       "avg_concurrent_workers": 19.36,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T17:00:00Z",
@@ -687,7 +855,11 @@
       "active_workers": 22,
       "avg_concurrent_workers": 18.95,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T18:00:00Z",
@@ -703,7 +875,11 @@
       "active_workers": 22,
       "avg_concurrent_workers": 18.84,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T19:00:00Z",
@@ -719,7 +895,11 @@
       "active_workers": 23,
       "avg_concurrent_workers": 17.62,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T20:00:00Z",
@@ -735,7 +915,11 @@
       "active_workers": 22,
       "avg_concurrent_workers": 15.45,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T21:00:00Z",
@@ -751,7 +935,11 @@
       "active_workers": 18,
       "avg_concurrent_workers": 12.58,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T22:00:00Z",
@@ -767,7 +955,11 @@
       "active_workers": 20,
       "avg_concurrent_workers": 12.84,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-23T23:00:00Z",
@@ -783,7 +975,11 @@
       "active_workers": 23,
       "avg_concurrent_workers": 14.01,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T00:00:00Z",
@@ -799,7 +995,11 @@
       "active_workers": 23,
       "avg_concurrent_workers": 19.5,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T01:00:00Z",
@@ -815,7 +1015,11 @@
       "active_workers": 24,
       "avg_concurrent_workers": 20.32,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T02:00:00Z",
@@ -831,7 +1035,11 @@
       "active_workers": 24,
       "avg_concurrent_workers": 20.13,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T03:00:00Z",
@@ -847,7 +1055,11 @@
       "active_workers": 24,
       "avg_concurrent_workers": 18.95,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T04:00:00Z",
@@ -863,7 +1075,11 @@
       "active_workers": 21,
       "avg_concurrent_workers": 16.72,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T05:00:00Z",
@@ -879,7 +1095,11 @@
       "active_workers": 20,
       "avg_concurrent_workers": 14.88,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T06:00:00Z",
@@ -895,7 +1115,11 @@
       "active_workers": 20,
       "avg_concurrent_workers": 15.26,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T07:00:00Z",
@@ -911,7 +1135,11 @@
       "active_workers": 17,
       "avg_concurrent_workers": 14.21,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T08:00:00Z",
@@ -927,7 +1155,11 @@
       "active_workers": 18,
       "avg_concurrent_workers": 10.68,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T09:00:00Z",
@@ -943,7 +1175,11 @@
       "active_workers": 20,
       "avg_concurrent_workers": 10.27,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T10:00:00Z",
@@ -959,7 +1195,11 @@
       "active_workers": 19,
       "avg_concurrent_workers": 7.27,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T11:00:00Z",
@@ -975,7 +1215,11 @@
       "active_workers": 18,
       "avg_concurrent_workers": 7.01,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T12:00:00Z",
@@ -991,7 +1235,11 @@
       "active_workers": 17,
       "avg_concurrent_workers": 6.53,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T13:00:00Z",
@@ -1007,7 +1255,11 @@
       "active_workers": 6,
       "avg_concurrent_workers": 4.73,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T14:00:00Z",
@@ -1023,7 +1275,11 @@
       "active_workers": 17,
       "avg_concurrent_workers": 5.17,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T15:00:00Z",
@@ -1039,7 +1295,11 @@
       "active_workers": 7,
       "avg_concurrent_workers": 4.89,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T16:00:00Z",
@@ -1055,7 +1315,11 @@
       "active_workers": 16,
       "avg_concurrent_workers": 4.79,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T17:00:00Z",
@@ -1071,7 +1335,11 @@
       "active_workers": 7,
       "avg_concurrent_workers": 4.05,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T18:00:00Z",
@@ -1087,7 +1355,11 @@
       "active_workers": 15,
       "avg_concurrent_workers": 4.07,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T19:00:00Z",
@@ -1103,7 +1375,11 @@
       "active_workers": 4,
       "avg_concurrent_workers": 3.01,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T20:00:00Z",
@@ -1119,7 +1395,11 @@
       "active_workers": 3,
       "avg_concurrent_workers": 2.09,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T21:00:00Z",
@@ -1135,7 +1415,11 @@
       "active_workers": 1,
       "avg_concurrent_workers": 1.0,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T22:00:00Z",
@@ -1151,7 +1435,11 @@
       "active_workers": 1,
       "avg_concurrent_workers": 1.0,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-24T23:00:00Z",
@@ -1167,7 +1455,11 @@
       "active_workers": 1,
       "avg_concurrent_workers": 1.0,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-25T00:00:00Z",
@@ -1183,7 +1475,11 @@
       "active_workers": 1,
       "avg_concurrent_workers": 1.0,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-25T01:00:00Z",
@@ -1199,7 +1495,11 @@
       "active_workers": 1,
       "avg_concurrent_workers": 1.0,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-25T02:00:00Z",
@@ -1215,7 +1515,11 @@
       "active_workers": 1,
       "avg_concurrent_workers": 0.03,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-25T03:00:00Z",
@@ -1231,7 +1535,11 @@
       "active_workers": 0,
       "avg_concurrent_workers": 0.0,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-25T04:00:00Z",
@@ -1247,7 +1555,11 @@
       "active_workers": 0,
       "avg_concurrent_workers": 0.0,
       "goal5_score": null,
-      "goal5_estimated": null
+      "goal5_estimated": null,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-25T05:00:00Z",
@@ -1263,7 +1575,11 @@
       "active_workers": 15,
       "avg_concurrent_workers": 4.91,
       "goal5_score": 30.916,
-      "goal5_estimated": 0.0
+      "goal5_estimated": 0.0,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-25T06:00:00Z",
@@ -1279,7 +1595,11 @@
       "active_workers": 14,
       "avg_concurrent_workers": 11.76,
       "goal5_score": 42.362,
-      "goal5_estimated": 1.601
+      "goal5_estimated": 1.601,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-25T07:00:00Z",
@@ -1295,7 +1615,11 @@
       "active_workers": 14,
       "avg_concurrent_workers": 11.5,
       "goal5_score": 42.27,
-      "goal5_estimated": 1.066
+      "goal5_estimated": 1.066,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-25T08:00:00Z",
@@ -1311,7 +1635,11 @@
       "active_workers": 14,
       "avg_concurrent_workers": 13.21,
       "goal5_score": 49.397,
-      "goal5_estimated": 2.454
+      "goal5_estimated": 2.454,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-25T09:00:00Z",
@@ -1327,7 +1655,11 @@
       "active_workers": 14,
       "avg_concurrent_workers": 10.13,
       "goal5_score": 48.671,
-      "goal5_estimated": 0.694
+      "goal5_estimated": 0.694,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-25T10:00:00Z",
@@ -1343,7 +1675,11 @@
       "active_workers": 14,
       "avg_concurrent_workers": 9.13,
       "goal5_score": 49.429,
-      "goal5_estimated": 1.53
+      "goal5_estimated": 1.53,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-25T11:00:00Z",
@@ -1359,7 +1695,11 @@
       "active_workers": 13,
       "avg_concurrent_workers": 7.89,
       "goal5_score": 49.346,
-      "goal5_estimated": 1.536
+      "goal5_estimated": 1.536,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-25T12:00:00Z",
@@ -1375,7 +1715,11 @@
       "active_workers": 14,
       "avg_concurrent_workers": 6.03,
       "goal5_score": 49.345,
-      "goal5_estimated": 1.536
+      "goal5_estimated": 1.536,
+      "share_nfl_1s": null,
+      "share_nfl_5s": null,
+      "share_nba_1s": null,
+      "share_nba_5s": null
     },
     {
       "hour": "2026-12-25T13:00:00Z",
@@ -1391,7 +1735,11 @@
       "active_workers": 15,
       "avg_concurrent_workers": 5.35,
       "goal5_score": 46.484,
-      "goal5_estimated": 1.534
+      "goal5_estimated": 1.534,
+      "share_nfl_1s": 55.0,
+      "share_nfl_5s": 89.3,
+      "share_nba_1s": 60.0,
+      "share_nba_5s": 97.0
     },
     {
       "hour": "2026-12-25T14:00:00Z",
@@ -1407,7 +1755,11 @@
       "active_workers": 9,
       "avg_concurrent_workers": 6.21,
       "goal5_score": 46.487,
-      "goal5_estimated": 1.534
+      "goal5_estimated": 1.534,
+      "share_nfl_1s": 57.8,
+      "share_nfl_5s": 89.3,
+      "share_nba_1s": 60.0,
+      "share_nba_5s": 97.0
     },
     {
       "hour": "2026-12-25T15:00:00Z",
@@ -1423,7 +1775,11 @@
       "active_workers": 8,
       "avg_concurrent_workers": 5.91,
       "goal5_score": 46.488,
-      "goal5_estimated": 1.533
+      "goal5_estimated": 1.533,
+      "share_nfl_1s": 60.5,
+      "share_nfl_5s": 89.3,
+      "share_nba_1s": 60.0,
+      "share_nba_5s": 97.0
     },
     {
       "hour": "2026-12-25T16:00:00Z",
@@ -1439,7 +1795,11 @@
       "active_workers": 9,
       "avg_concurrent_workers": 4.36,
       "goal5_score": 46.49,
-      "goal5_estimated": 1.529
+      "goal5_estimated": 1.529,
+      "share_nfl_1s": 61.8,
+      "share_nfl_5s": 89.4,
+      "share_nba_1s": 60.0,
+      "share_nba_5s": 97.0
     },
     {
       "hour": "2026-12-25T17:00:00Z",
@@ -1448,14 +1808,18 @@
       "covered_event_types": 31,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 37656.8,
-      "messages": 20,
-      "total_message_tokens": 2510,
-      "avg_tokens_per_message": 125.5,
-      "avg_tokens_per_worker_hour": 1254.6,
+      "messages": 31,
+      "total_message_tokens": 4318,
+      "avg_tokens_per_message": 139.3,
+      "avg_tokens_per_worker_hour": 1398.2,
       "active_workers": 8,
-      "avg_concurrent_workers": 4.8,
-      "goal5_score": 46.493,
-      "goal5_estimated": 1.523
+      "avg_concurrent_workers": 5.64,
+      "goal5_score": 46.485,
+      "goal5_estimated": 1.527,
+      "share_nfl_1s": 62.2,
+      "share_nfl_5s": 89.4,
+      "share_nba_1s": 60.0,
+      "share_nba_5s": 97.0
     }
   ]
 }
