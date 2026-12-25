@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T21:20:44Z",
+  "updated_at": "2026-12-25T21:20:47Z",
   "total_event_types": 57,
   "open_event_types": 52,
   "summary": {
@@ -24,7 +24,7 @@
     "latest_hour_workers": 18,
     "total_messages": 9267,
     "overall_avg_tokens_per_message": 120.2,
-    "latest_avg_tokens_per_worker_hour": 1233.9
+    "latest_avg_tokens_per_worker_hour": 1231.7
   },
   "series": [
     {
@@ -2083,7 +2083,7 @@
       "messages": 52,
       "total_message_tokens": 7681,
       "avg_tokens_per_message": 147.7,
-      "avg_tokens_per_worker_hour": 1233.9,
+      "avg_tokens_per_worker_hour": 1231.7,
       "active_workers": 18,
       "avg_concurrent_workers": 15.18,
       "goal5_score": 46.461,
