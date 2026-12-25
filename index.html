@@ -19,6 +19,7 @@
       --c-coverage: #0f766e;
       --c-coverage-fill: rgba(15, 118, 110, 0.10);
       --c-goal5: #b45309;
+      --c-goal20: #1d4ed8;
       --c-spend: #2563eb;
       --c-spend-fill: rgba(37, 99, 235, 0.09);
       --c-exchange: #7c3aed;
@@ -187,7 +188,7 @@
     }
 
     .best-line { margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: #4b5563; }
-    .best-line[hidden] { display: none; }
+    .best-line[hidden], .legend [hidden] { display: none; }
 
     .legend {
       display: flex;
@@ -320,6 +321,7 @@
           </div>
         </div>
         <div class="legend">
+          <span id="legend20-nfl" hidden><i style="background: var(--c-goal20)"></i><span id="legend20-nfl-text"></span></span>
           <span><i style="background: var(--c-goal5)"></i>Within 5 s</span>
           <span><i style="background: var(--c-coverage)"></i>Within 1 s</span>
         </div>
@@ -339,6 +341,7 @@
           </div>
         </div>
         <div class="legend">
+          <span id="legend20-nba" hidden><i style="background: var(--c-goal20)"></i><span id="legend20-nba-text"></span></span>
           <span><i style="background: var(--c-goal5)"></i>Within 5 s</span>
           <span><i style="background: var(--c-coverage)"></i>Within 1 s</span>
         </div>
@@ -408,7 +411,7 @@
     </section>
 
     <footer>
-      <span id="footer-def">Each event type contributes its coverage share (0 to 1) toward the total number of event types. Its 1 s line takes the best single accepted method per type, which may cover only part of that type. Shares of events timed start on Dec 25 at 13:00 and count accepted and probable methods; within 5 s they include estimates of types that held up in blind checks. The line marked not proven is a separate list that gives every event a time, some of them guesses; its low figure counts every unchecked time as wrong, its high figure only the widest guesses. It is not part of the shares or charts. All times in UTC.</span>
+      <span id="footer-def">Each event type contributes its coverage share (0 to 1) toward the total number of event types. Its 1 s line takes the best single accepted method per type, which may cover only part of that type. Shares of events timed start on Dec 25 at 13:00 and count accepted and probable methods; within 5 s they include estimates of types that held up in blind checks. Within 20 s starts on Dec 25 at 21:00; it adds events that must lie between two known moments at most 40 s apart, and is provisional until blind checks of that rule are finished. The line marked not proven is a separate list that gives every event a time, some of them guesses; its low figure counts every unchecked time as wrong, its high figure only the widest guesses. It is not part of the shares or charts. All times in UTC.</span>
       <span id="footer-range"></span>
     </footer>
   </main>
@@ -648,20 +651,21 @@
         }
       }
 
-      // Optional second line on the same scale
-      if (opts.second) {
-        const pts = series.map((p, i) => ({ x: xFor(i), v: opts.second.getValue(p) })).filter((q) => q.v != null);
+      // Optional further lines on the same scale
+      for (const extra of [opts.second, opts.third].filter(Boolean)) {
+        const pts = series.map((p, i) => ({ x: xFor(i), v: extra.getValue(p) })).filter((q) => q.v != null);
         if (pts.length) {
           svg.appendChild(el("path", {
             d: pts.map((q, i) => `${i ? "L" : "M"} ${q.x.toFixed(1)} ${yFor(q.v).toFixed(1)}`).join(" "),
             fill: "none",
-            stroke: opts.second.strokeColor,
+            stroke: extra.strokeColor,
             "stroke-width": 2.25,
+            ...(extra.dashed ? { "stroke-dasharray": "5 4" } : {}),
             "stroke-linejoin": "round",
             "stroke-linecap": "round",
           }));
           const end = pts[pts.length - 1];
-          svg.appendChild(el("circle", { cx: end.x, cy: yFor(end.v), r: 3.5, fill: "#ffffff", stroke: opts.second.strokeColor, "stroke-width": 2.25 }));
+          svg.appendChild(el("circle", { cx: end.x, cy: yFor(end.v), r: 3.5, fill: "#ffffff", stroke: extra.strokeColor, "stroke-width": 2.25 }));
         }
       }
 
@@ -804,11 +808,13 @@
 
       // Share of events timed, per league (only the hours that have one)
       for (const lg of ["nfl", "nba"]) {
-        const one = `share_${lg}_1s`, five = `share_${lg}_5s`;
+        const one = `share_${lg}_1s`, five = `share_${lg}_5s`, twenty = `share_${lg}_20s`;
         const part = series.filter((p) => p[one] != null);
         if (!part.length) continue;
         document.getElementById(`kpi-${lg}`).innerHTML = `${summary[five].toFixed(1)}<span class="kpi-unit">%</span>`;
         document.getElementById(`kpi-${lg}-note`).textContent = `within 5 s · ${summary[one].toFixed(1)}% within 1 s`;
+        document.getElementById(`legend20-${lg}`).hidden = summary[twenty] == null;
+        if (summary[twenty] != null) document.getElementById(`legend20-${lg}-text`).textContent = `Within 20 s: ${summary[twenty].toFixed(1)}% (provisional)`;
         const lo = summary[`best5_${lg}_low`], hi = summary[`best5_${lg}_high`], best = document.getElementById(`best-${lg}`);
         best.hidden = lo == null || hi == null;
         if (!best.hidden) best.textContent = `Not proven: with a best time for every event, ${lo.toFixed(1)} to ${hi.toFixed(1)}% are likely right within 5 s.`;
@@ -819,8 +825,9 @@
           strokeColor: "var(--c-coverage)",
           fillColor: "var(--c-coverage-fill)",
           second: { getValue: (p) => p[five], strokeColor: "var(--c-goal5)" },
+          third: { getValue: (p) => p[twenty], strokeColor: "var(--c-goal20)", dashed: true },
           formatY: (v) => `${v}%`,
-          formatTooltip: (p, v) => ({ primary: `${v.toFixed(1)}% within 1 s`, secondary: `${p[five].toFixed(1)}% within 5 s` }),
+          formatTooltip: (p, v) => ({ primary: `${v.toFixed(1)}% within 1 s`, secondary: `${p[five].toFixed(1)}% within 5 s${p[twenty] != null ? ` · ${p[twenty].toFixed(1)}% within 20 s` : ""}` }),
         });
       }
 
