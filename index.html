@@ -18,6 +18,7 @@
       --radius-pill: 6px;
       --c-coverage: #0f766e;
       --c-coverage-fill: rgba(15, 118, 110, 0.10);
+      --c-goal5: #b45309;
       --c-spend: #2563eb;
       --c-spend-fill: rgba(37, 99, 235, 0.09);
       --c-exchange: #7c3aed;
@@ -185,6 +186,23 @@
       fill: var(--text-muted);
     }
 
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .legend i {
+      display: inline-block;
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
     .tooltip {
       position: absolute;
       pointer-events: none;
@@ -276,7 +294,7 @@
     <header>
       <div class="title-group">
         <h1>Distill Hillclimb Progress</h1>
-        <p>Hourly snapshot of verified event-type coverage, inference cost, and swarm activity.</p>
+        <p>Hourly snapshot of event-type coverage, inference cost, and swarm activity.</p>
       </div>
       <div class="status-meta" id="updated-badge">
         <span class="status-dot"></span>
@@ -291,12 +309,16 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Event-Type Coverage</h2>
-            <p class="card-subtitle">Sum of verified coverage shares across event types</p>
+            <p class="card-subtitle">Sum of coverage shares across event types</p>
           </div>
           <div class="kpi">
             <div class="kpi-value" id="kpi-coverage">—</div>
             <div class="kpi-note" id="kpi-coverage-note">—</div>
           </div>
+        </div>
+        <div class="legend">
+          <span><i style="background: var(--c-goal5)"></i>Within 5 s: has a time, blind check still running</span>
+          <span><i style="background: var(--c-coverage)"></i>Within 1 s: verified</span>
         </div>
         <div class="chart-wrap" id="chart-coverage"></div>
       </article>
@@ -345,7 +367,7 @@
     </section>
 
     <footer>
-      <span id="footer-def">Each event type contributes its verified coverage share (0 to 1) toward the total number of event types. All times in UTC.</span>
+      <span id="footer-def">Each event type contributes its coverage share (0 to 1) toward the total number of event types. The 5 s line starts with that goal on Dec 25; it includes labelled estimates and is not yet verified. All times in UTC.</span>
       <span id="footer-range"></span>
     </footer>
   </main>
@@ -585,6 +607,23 @@
         }
       }
 
+      // Optional second line on the same scale
+      if (opts.second) {
+        const pts = series.map((p, i) => ({ x: xFor(i), v: opts.second.getValue(p) })).filter((q) => q.v != null);
+        if (pts.length) {
+          svg.appendChild(el("path", {
+            d: pts.map((q, i) => `${i ? "L" : "M"} ${q.x.toFixed(1)} ${yFor(q.v).toFixed(1)}`).join(" "),
+            fill: "none",
+            stroke: opts.second.strokeColor,
+            "stroke-width": 2.25,
+            "stroke-linejoin": "round",
+            "stroke-linecap": "round",
+          }));
+          const end = pts[pts.length - 1];
+          svg.appendChild(el("circle", { cx: end.x, cy: yFor(end.v), r: 3.5, fill: "#ffffff", stroke: opts.second.strokeColor, "stroke-width": 2.25 }));
+        }
+      }
+
       // Hover crosshair + dot
       const guide = el("line", {
         x1: 0, x2: 0, y1: pad.top, y2: pad.top + plotH,
@@ -702,7 +741,9 @@
 
       // KPIs
       document.getElementById("kpi-coverage").innerHTML = `${summary.coverage_score.toFixed(1)}<span class="kpi-unit">/ ${totalET}</span>`;
-      document.getElementById("kpi-coverage-note").textContent = `${summary.covered_event_types} types covered · ${openET} open`;
+      document.getElementById("kpi-coverage-note").textContent = summary.goal5_score != null
+        ? `verified, 1 s · ${summary.goal5_score.toFixed(1)} timed, 5 s`
+        : `${summary.covered_event_types} types covered · ${openET} open`;
 
       document.getElementById("kpi-spend").innerHTML = `${fmtCompact(summary.avg_tokens_per_event_type)}<span class="kpi-unit">tok</span>`;
       const peakNote = summary.peak_avg_tokens_per_event_type
@@ -728,10 +769,13 @@
         refLine: openET < totalET ? { value: openET, label: `${openET} open` } : null,
         strokeColor: "var(--c-coverage)",
         fillColor: "var(--c-coverage-fill)",
+        second: { getValue: (p) => p.goal5_score, strokeColor: "var(--c-goal5)" },
         formatY: (v) => `${v}`,
         formatTooltip: (p, v) => ({
-          primary: `${v.toFixed(2)} / ${totalET} event types`,
-          secondary: `${p.covered_event_types} types with accepted methods`,
+          primary: `${v.toFixed(2)} / ${totalET} verified within 1 s`,
+          secondary: p.goal5_score != null
+            ? `${p.goal5_score.toFixed(2)} timed for 5 s, unverified (${p.goal5_estimated.toFixed(2)} of it estimates)`
+            : `${p.covered_event_types} types with accepted methods`,
         }),
       });
 
