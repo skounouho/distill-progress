@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T20:03:07Z",
+  "updated_at": "2026-12-25T20:03:09Z",
   "total_event_types": 57,
   "open_event_types": 52,
   "summary": {
@@ -1877,7 +1877,7 @@
       "avg_tokens_per_message": null,
       "avg_tokens_per_worker_hour": null,
       "active_workers": 12,
-      "avg_concurrent_workers": 9.41,
+      "avg_concurrent_workers": 9.4,
       "goal5_score": 46.472,
       "goal5_estimated": 0.889,
       "share_nfl_1s": 64.2,
