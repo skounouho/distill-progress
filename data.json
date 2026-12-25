@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-25T08:50:13Z",
+  "updated_at": "2026-12-25T09:00:02Z",
   "total_event_types": 57,
   "open_event_types": 51,
   "summary": {
     "coverage_score": 20.657,
     "covered_event_types": 30,
-    "goal5_score": 49.397,
-    "goal5_estimated": 2.454,
+    "goal5_score": 51.009,
+    "goal5_estimated": 3.056,
     "zero_token_event_types": 11,
     "avg_tokens_per_event_type": 38385.3,
     "peak_avg_tokens_per_event_type": 72000.0,
     "current_active_workers": 13,
     "latest_hour_workers": 14,
-    "total_messages": 7876,
+    "total_messages": 7905,
     "overall_avg_tokens_per_message": 118.9,
-    "latest_avg_tokens_per_worker_hour": 1542.9
+    "latest_avg_tokens_per_worker_hour": 1522.5
   },
   "series": [
     {
@@ -1299,19 +1299,35 @@
     },
     {
       "hour": "2026-12-25T08:00:00Z",
+      "is_partial_hour": false,
+      "coverage_score": 20.657,
+      "covered_event_types": 30,
+      "zero_token_event_types": 11,
+      "avg_tokens_per_event_type": 38385.3,
+      "messages": 150,
+      "total_message_tokens": 21315,
+      "avg_tokens_per_message": 142.1,
+      "avg_tokens_per_worker_hour": 1522.5,
+      "active_workers": 14,
+      "avg_concurrent_workers": 13.21,
+      "goal5_score": 49.397,
+      "goal5_estimated": 2.454
+    },
+    {
+      "hour": "2026-12-25T09:00:00Z",
       "is_partial_hour": true,
       "coverage_score": 20.657,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
-      "messages": 121,
-      "total_message_tokens": 18082,
-      "avg_tokens_per_message": 149.4,
-      "avg_tokens_per_worker_hour": 1542.9,
-      "active_workers": 14,
-      "avg_concurrent_workers": 13.32,
-      "goal5_score": 49.397,
-      "goal5_estimated": 2.454
+      "messages": null,
+      "total_message_tokens": null,
+      "avg_tokens_per_message": null,
+      "avg_tokens_per_worker_hour": null,
+      "active_workers": 13,
+      "avg_concurrent_workers": 13.0,
+      "goal5_score": 51.009,
+      "goal5_estimated": 3.056
     }
   ]
 }
