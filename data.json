@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T05:45:03Z",
+  "updated_at": "2026-12-26T06:00:05Z",
   "total_event_types": 57,
   "open_event_types": 52,
   "summary": {
@@ -11,7 +11,7 @@
     "share_nfl_20s": 99.4,
     "share_nba_1s": 80.9,
     "share_nba_5s": 98.9,
-    "share_nba_10s": 99.6,
+    "share_nba_10s": 99.5,
     "share_nba_20s": 99.8,
     "best5_nfl_low": 87.5,
     "best5_nfl_high": 95.5,
@@ -24,9 +24,9 @@
     "peak_avg_tokens_per_event_type": 90000.0,
     "current_active_workers": 10,
     "latest_hour_workers": 14,
-    "total_messages": 10349,
-    "overall_avg_tokens_per_message": 121.3,
-    "latest_avg_tokens_per_worker_hour": 992.0
+    "total_messages": 10367,
+    "overall_avg_tokens_per_message": 121.2,
+    "latest_avg_tokens_per_worker_hour": 873.3
   },
   "series": [
     {
@@ -2455,17 +2455,17 @@
     },
     {
       "hour": "2026-12-26T05:00:00Z",
-      "is_partial_hour": true,
+      "is_partial_hour": false,
       "coverage_score": 21.708,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
-      "messages": 100,
-      "total_message_tokens": 10428,
-      "avg_tokens_per_message": 104.3,
-      "avg_tokens_per_worker_hour": 992.0,
+      "messages": 118,
+      "total_message_tokens": 12226,
+      "avg_tokens_per_message": 103.6,
+      "avg_tokens_per_worker_hour": 873.3,
       "active_workers": 14,
-      "avg_concurrent_workers": 9.12,
+      "avg_concurrent_workers": 9.4,
       "goal5_score": 46.453,
       "goal5_estimated": 0.662,
       "share_nfl_1s": 66.7,
@@ -2475,6 +2475,30 @@
       "share_nba_1s": 80.9,
       "share_nba_5s": 98.9,
       "share_nba_10s": 99.6,
+      "share_nba_20s": 99.8
+    },
+    {
+      "hour": "2026-12-26T06:00:00Z",
+      "is_partial_hour": true,
+      "coverage_score": 21.708,
+      "covered_event_types": 32,
+      "zero_token_event_types": 11,
+      "avg_tokens_per_event_type": 36836.2,
+      "messages": null,
+      "total_message_tokens": null,
+      "avg_tokens_per_message": null,
+      "avg_tokens_per_worker_hour": null,
+      "active_workers": 10,
+      "avg_concurrent_workers": 10.0,
+      "goal5_score": 46.453,
+      "goal5_estimated": 0.662,
+      "share_nfl_1s": 66.7,
+      "share_nfl_5s": 90.8,
+      "share_nfl_10s": 96.4,
+      "share_nfl_20s": 99.4,
+      "share_nba_1s": 80.9,
+      "share_nba_5s": 98.9,
+      "share_nba_10s": 99.5,
       "share_nba_20s": 99.8
     }
   ]
