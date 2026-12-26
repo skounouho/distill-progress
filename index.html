@@ -414,7 +414,7 @@
     </section>
 
     <footer>
-      <span id="footer-def">Each event type contributes its coverage share (0 to 1) toward the total number of event types. Its 1 s line takes the best single accepted method per type, which may cover only part of that type. Shares of events timed start on Dec 25 at 13:00 and count accepted and probable methods; within 5 s they include estimates of types that held up in blind checks. From Dec 26 at 04:00, the shares within 5, 10 and 20 s also include events whose time is estimated from the typical distribution of that event, where it is likely right in at least 9 of 10 cases; most of the rise at that hour comes from this. Within 20 s starts on Dec 25 at 21:00 and within 10 s on Dec 26 at 01:00; they add events that must lie between two known moments at most 40 s and 20 s apart, and are provisional until the last blind checks are finished. The line marked not proven is a separate list that gives every event a time, some of them guesses; its low figure counts every unchecked time and those estimates as wrong, its high figure only the widest guesses. It is not part of the shares or charts. All times in UTC.</span>
+      <span id="footer-def">Each event type contributes its coverage share (0 to 1) toward the total number of event types. Its 1 s line takes the best single accepted method per type, which may cover only part of that type. Shares of events timed start on Dec 25 at 13:00 and count accepted and probable methods; within 5 s they include estimates of types that held up in blind checks. From Dec 26 at 04:00, the shares within 5, 10 and 20 s also include events whose time is estimated from the typical distribution of that event, where it is likely right in at least 9 of 10 cases; most of the rise at that hour comes from this. Within 20 s starts on Dec 25 at 21:00 and within 10 s on Dec 26 at 01:00; they add events that must lie between two known moments at most 40 s and 20 s apart. Within 10 s for the NFL is provisional until the last blind check of its breaks is finished. The line marked not proven is a separate list that gives every event a time, some of them guesses; its low figure counts every unchecked time and those estimates as wrong, its high figure only the widest guesses. It is not part of the shares or charts. All times in UTC.</span>
       <span id="footer-range"></span>
     </footer>
   </main>
@@ -818,7 +818,7 @@
         document.getElementById(`kpi-${lg}-note`).textContent = `within 5 s · ${summary[one].toFixed(1)}% within 1 s`;
         for (const [n, key] of [[10, ten], [20, twenty]]) {
           document.getElementById(`legend${n}-${lg}`).hidden = summary[key] == null;
-          if (summary[key] != null) document.getElementById(`legend${n}-${lg}-text`).textContent = `Within ${n} s: ${summary[key].toFixed(1)}% (provisional)`;
+          if (summary[key] != null) document.getElementById(`legend${n}-${lg}-text`).textContent = `Within ${n} s: ${summary[key].toFixed(1)}%${n === 10 && lg === "nfl" ? " (provisional)" : ""}`;
         }
         const lo = summary[`best5_${lg}_low`], hi = summary[`best5_${lg}_high`], best = document.getElementById(`best-${lg}`);
         best.hidden = lo == null || hi == null;
