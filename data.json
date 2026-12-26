@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-26T09:00:05Z",
+  "updated_at": "2026-12-26T09:15:02Z",
   "total_event_types": 57,
   "open_event_types": 52,
   "summary": {
-    "coverage_score": 21.708,
+    "coverage_score": 21.707,
     "covered_event_types": 32,
     "share_nfl_1s": 67.5,
     "share_nfl_5s": 91.0,
     "share_nfl_10s": 96.5,
     "share_nfl_20s": 99.4,
-    "share_nba_1s": 82.9,
+    "share_nba_1s": 83.2,
     "share_nba_5s": 99.1,
     "share_nba_10s": 99.5,
     "share_nba_20s": 99.8,
@@ -17,16 +17,16 @@
     "best5_nfl_high": 95.6,
     "best5_nba_low": 98.0,
     "best5_nba_high": 99.3,
-    "goal5_score": 48.119,
-    "goal5_estimated": 0.813,
+    "goal5_score": 48.12,
+    "goal5_estimated": 0.812,
     "zero_token_event_types": 11,
     "avg_tokens_per_event_type": 36836.2,
     "peak_avg_tokens_per_event_type": 90000.0,
-    "current_active_workers": 7,
-    "latest_hour_workers": 16,
-    "total_messages": 10840,
+    "current_active_workers": 10,
+    "latest_hour_workers": 13,
+    "total_messages": 10889,
     "overall_avg_tokens_per_message": 121.1,
-    "latest_avg_tokens_per_worker_hour": 1650.3
+    "latest_avg_tokens_per_worker_hour": 1870.6
   },
   "series": [
     {
@@ -1304,7 +1304,7 @@
     {
       "hour": "2026-12-24T05:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 19.475,
+      "coverage_score": 19.474,
       "covered_event_types": 30,
       "zero_token_event_types": 8,
       "avg_tokens_per_event_type": 50208.2,
@@ -1328,7 +1328,7 @@
     {
       "hour": "2026-12-24T06:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 19.512,
+      "coverage_score": 19.511,
       "covered_event_types": 30,
       "zero_token_event_types": 10,
       "avg_tokens_per_event_type": 55882.0,
@@ -1352,7 +1352,7 @@
     {
       "hour": "2026-12-24T07:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 19.876,
+      "coverage_score": 19.875,
       "covered_event_types": 30,
       "zero_token_event_types": 9,
       "avg_tokens_per_event_type": 52522.0,
@@ -1376,7 +1376,7 @@
     {
       "hour": "2026-12-24T08:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.434,
+      "coverage_score": 20.433,
       "covered_event_types": 30,
       "zero_token_event_types": 10,
       "avg_tokens_per_event_type": 49455.3,
@@ -1400,7 +1400,7 @@
     {
       "hour": "2026-12-24T09:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.434,
+      "coverage_score": 20.433,
       "covered_event_types": 30,
       "zero_token_event_types": 10,
       "avg_tokens_per_event_type": 49455.3,
@@ -1424,7 +1424,7 @@
     {
       "hour": "2026-12-24T10:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.434,
+      "coverage_score": 20.433,
       "covered_event_types": 30,
       "zero_token_event_types": 10,
       "avg_tokens_per_event_type": 49455.3,
@@ -1448,7 +1448,7 @@
     {
       "hour": "2026-12-24T11:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.434,
+      "coverage_score": 20.433,
       "covered_event_types": 30,
       "zero_token_event_types": 9,
       "avg_tokens_per_event_type": 49085.3,
@@ -1472,7 +1472,7 @@
     {
       "hour": "2026-12-24T12:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.507,
+      "coverage_score": 20.506,
       "covered_event_types": 30,
       "zero_token_event_types": 10,
       "avg_tokens_per_event_type": 41718.7,
@@ -1496,7 +1496,7 @@
     {
       "hour": "2026-12-24T13:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.507,
+      "coverage_score": 20.506,
       "covered_event_types": 30,
       "zero_token_event_types": 10,
       "avg_tokens_per_event_type": 41718.7,
@@ -1520,7 +1520,7 @@
     {
       "hour": "2026-12-24T14:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.507,
+      "coverage_score": 20.506,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1544,7 +1544,7 @@
     {
       "hour": "2026-12-24T15:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.507,
+      "coverage_score": 20.506,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1568,7 +1568,7 @@
     {
       "hour": "2026-12-24T16:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.549,
+      "coverage_score": 20.548,
       "covered_event_types": 30,
       "zero_token_event_types": 10,
       "avg_tokens_per_event_type": 39285.3,
@@ -1592,7 +1592,7 @@
     {
       "hour": "2026-12-24T17:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.549,
+      "coverage_score": 20.548,
       "covered_event_types": 30,
       "zero_token_event_types": 10,
       "avg_tokens_per_event_type": 39285.3,
@@ -1616,7 +1616,7 @@
     {
       "hour": "2026-12-24T18:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1640,7 +1640,7 @@
     {
       "hour": "2026-12-24T19:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1664,7 +1664,7 @@
     {
       "hour": "2026-12-24T20:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1688,7 +1688,7 @@
     {
       "hour": "2026-12-24T21:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1712,7 +1712,7 @@
     {
       "hour": "2026-12-24T22:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1736,7 +1736,7 @@
     {
       "hour": "2026-12-24T23:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1760,7 +1760,7 @@
     {
       "hour": "2026-12-25T00:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1784,7 +1784,7 @@
     {
       "hour": "2026-12-25T01:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1808,7 +1808,7 @@
     {
       "hour": "2026-12-25T02:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1832,7 +1832,7 @@
     {
       "hour": "2026-12-25T03:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1856,7 +1856,7 @@
     {
       "hour": "2026-12-25T04:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1880,7 +1880,7 @@
     {
       "hour": "2026-12-25T05:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1904,7 +1904,7 @@
     {
       "hour": "2026-12-25T06:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1928,7 +1928,7 @@
     {
       "hour": "2026-12-25T07:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1952,7 +1952,7 @@
     {
       "hour": "2026-12-25T08:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -1976,7 +1976,7 @@
     {
       "hour": "2026-12-25T09:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -2000,7 +2000,7 @@
     {
       "hour": "2026-12-25T10:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -2024,7 +2024,7 @@
     {
       "hour": "2026-12-25T11:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 38385.3,
@@ -2048,7 +2048,7 @@
     {
       "hour": "2026-12-25T12:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.692,
+      "coverage_score": 20.691,
       "covered_event_types": 30,
       "zero_token_event_types": 12,
       "avg_tokens_per_event_type": 38082.0,
@@ -2072,7 +2072,7 @@
     {
       "hour": "2026-12-25T13:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.866,
+      "coverage_score": 20.865,
       "covered_event_types": 31,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 37656.8,
@@ -2096,7 +2096,7 @@
     {
       "hour": "2026-12-25T14:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.866,
+      "coverage_score": 20.865,
       "covered_event_types": 31,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 37656.8,
@@ -2120,7 +2120,7 @@
     {
       "hour": "2026-12-25T15:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.866,
+      "coverage_score": 20.865,
       "covered_event_types": 31,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 37656.8,
@@ -2144,7 +2144,7 @@
     {
       "hour": "2026-12-25T16:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.866,
+      "coverage_score": 20.865,
       "covered_event_types": 31,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 37656.8,
@@ -2168,7 +2168,7 @@
     {
       "hour": "2026-12-25T17:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 20.866,
+      "coverage_score": 20.865,
       "covered_event_types": 31,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 37656.8,
@@ -2192,7 +2192,7 @@
     {
       "hour": "2026-12-25T18:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 21.708,
+      "coverage_score": 21.707,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
@@ -2216,7 +2216,7 @@
     {
       "hour": "2026-12-25T19:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 21.708,
+      "coverage_score": 21.707,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
@@ -2240,7 +2240,7 @@
     {
       "hour": "2026-12-25T20:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 21.708,
+      "coverage_score": 21.707,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
@@ -2264,7 +2264,7 @@
     {
       "hour": "2026-12-25T21:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 21.708,
+      "coverage_score": 21.707,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
@@ -2288,7 +2288,7 @@
     {
       "hour": "2026-12-25T22:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 21.708,
+      "coverage_score": 21.707,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
@@ -2312,7 +2312,7 @@
     {
       "hour": "2026-12-25T23:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 21.708,
+      "coverage_score": 21.707,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
@@ -2336,7 +2336,7 @@
     {
       "hour": "2026-12-26T00:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 21.708,
+      "coverage_score": 21.707,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
@@ -2360,7 +2360,7 @@
     {
       "hour": "2026-12-26T01:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 21.708,
+      "coverage_score": 21.707,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
@@ -2384,7 +2384,7 @@
     {
       "hour": "2026-12-26T02:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 21.708,
+      "coverage_score": 21.707,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
@@ -2408,7 +2408,7 @@
     {
       "hour": "2026-12-26T03:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 21.708,
+      "coverage_score": 21.707,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
@@ -2432,7 +2432,7 @@
     {
       "hour": "2026-12-26T04:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 21.708,
+      "coverage_score": 21.707,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
@@ -2456,7 +2456,7 @@
     {
       "hour": "2026-12-26T05:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 21.708,
+      "coverage_score": 21.707,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
@@ -2480,7 +2480,7 @@
     {
       "hour": "2026-12-26T06:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 21.708,
+      "coverage_score": 21.707,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
@@ -2504,7 +2504,7 @@
     {
       "hour": "2026-12-26T07:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 21.708,
+      "coverage_score": 21.707,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
@@ -2528,7 +2528,7 @@
     {
       "hour": "2026-12-26T08:00:00Z",
       "is_partial_hour": false,
-      "coverage_score": 21.708,
+      "coverage_score": 21.707,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
@@ -2552,23 +2552,23 @@
     {
       "hour": "2026-12-26T09:00:00Z",
       "is_partial_hour": true,
-      "coverage_score": 21.708,
+      "coverage_score": 21.707,
       "covered_event_types": 32,
       "zero_token_event_types": 11,
       "avg_tokens_per_event_type": 36836.2,
-      "messages": null,
-      "total_message_tokens": null,
-      "avg_tokens_per_message": null,
-      "avg_tokens_per_worker_hour": null,
-      "active_workers": 7,
-      "avg_concurrent_workers": 7.0,
-      "goal5_score": 48.119,
-      "goal5_estimated": 0.813,
+      "messages": 49,
+      "total_message_tokens": 6100,
+      "avg_tokens_per_message": 124.5,
+      "avg_tokens_per_worker_hour": 1870.6,
+      "active_workers": 13,
+      "avg_concurrent_workers": 8.94,
+      "goal5_score": 48.12,
+      "goal5_estimated": 0.812,
       "share_nfl_1s": 67.5,
       "share_nfl_5s": 91.0,
       "share_nfl_10s": 96.5,
       "share_nfl_20s": 99.4,
-      "share_nba_1s": 82.9,
+      "share_nba_1s": 83.2,
       "share_nba_5s": 99.1,
       "share_nba_10s": 99.5,
       "share_nba_20s": 99.8
